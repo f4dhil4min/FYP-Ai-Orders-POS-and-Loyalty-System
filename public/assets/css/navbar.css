@@ -1,0 +1,164 @@
+/* -----------------------------------------
+   Ai-Orders Navigation System
+   Unified Navbar + Sidebar + Overlay Behavior
+   ----------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+:root {
+  --gradient: linear-gradient(135deg, #E84B5F, #FF9F6E);
+  --radius: 16px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.08);
+  --nav-height: 70px;
+}
+
+/* --- Base Body --- */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f8f9fa;
+  color: #333;
+  overflow-x: hidden;
+  margin: 0;
+  padding-top: var(--nav-height);
+}
+
+/* --- Navbar --- */
+.navbar {
+  background: #fff;
+  height: var(--nav-height);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  box-shadow: var(--shadow);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1050;
+}
+
+.navbar img {
+  border: 2px solid #E84B5F;
+}
+
+.toggle-btn {
+  border: none;
+  background: none;
+  color: #E84B5F;
+  cursor: pointer;
+  padding: 4px;
+  transition: 0.2s ease;
+}
+
+.toggle-btn:hover {
+  color: #FF9F6E;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  height: calc(100vh - var(--nav-height));
+  width: 240px;
+  background: #fff;
+  border-right: 1px solid #eee;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 1100;
+}
+
+/* Sidebar active (visible) */
+.sidebar.active {
+  transform: translateX(0);
+}
+
+.sidebar .sidebar-header img {
+  border-radius: 50%;
+  border: 2px solid #E84B5F;
+}
+
+.sidebar .sidebar-header span {
+  font-weight: 600;
+  color: #333;
+}
+
+/* --- Sidebar Links --- */
+.sb-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border-radius: var(--radius);
+  color: #333;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.sb-item:hover,
+.sb-item.active {
+  background: var(--gradient);
+  color: #fff !important;
+  transform: translateX(4px);
+}
+
+/* --- Overlay --- */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.65);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* --- Main Content --- */
+.main-content {
+  margin-left: 0;
+  padding: 1.5rem;
+  min-height: calc(100vh - var(--nav-height));
+  transition: filter 0.3s ease;
+  background: #f8f9fa;
+}
+
+/* --- Cards --- */
+.card {
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* --- Buttons --- */
+.btn-brand {
+  background: var(--gradient);
+  border: none;
+  color: #fff;
+  border-radius: 12px;
+}
+
+.btn-brand:hover {
+  opacity: .9;
+}
+
+/* --- Footer --- */
+footer {
+  background: #fff;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  color: #777;
+}
+
+/* --- Hide title text on smaller screens --- */
+@media (max-width: 600px) {
+  .navbar span.fw-bold {
+    display: none;
+  }
+}

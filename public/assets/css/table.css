@@ -1,0 +1,253 @@
+/* -----------------------------------------
+   Ai-Orders Responsive Table (v2)
+   Full width + custom controls
+   ----------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+:root{
+  --ai-brand:#E84B5F;
+  --ai-brand-2:#FF9F6E;
+  --ai-text:#333;
+  --ai-muted:#555;
+  --ai-border:#ddd;
+  --ai-bg:#fff;
+  --ai-bg-soft:#f8f9fa;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--ai-bg-soft);
+}
+
+/* --- Layout --- */
+.main-content{width:100%;padding:1.5rem 2rem;background:var(--ai-bg-soft);}
+
+.table-responsive{
+  width:100%;
+  overflow-x:auto;
+  background:var(--ai-bg);
+  border-radius:14px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.05);
+  margin-bottom:24px; /* gap after table block */
+}
+
+/* If last table on page, add a touch more space */
+.main-content .table-responsive:last-of-type{ margin-bottom:36px; }
+
+/* --- Table Header (match pagination color) --- */
+.table thead tr{
+  background: var(--ai-brand); /* solid brand to match pagination pills */
+  color:#fff;
+}
+.table thead th{
+  font-weight:600;border:none;padding:14px 16px;
+  text-transform:uppercase;letter-spacing:.3px;color:#fff;
+}
+/* Rounded corners on header to match card */
+.table thead th:first-child{border-top-left-radius:14px;}
+.table thead th:last-child{border-top-right-radius:14px;}
+
+/* DataTables sorting arrows on colored header */
+table.dataTable thead .sorting,
+table.dataTable thead .sorting_asc,
+table.dataTable thead .sorting_desc,
+table.dataTable thead .sorting_asc_disabled,
+table.dataTable thead .sorting_desc_disabled{
+  color:#fff; background-color:transparent;
+}
+table.dataTable thead .sorting:after,
+table.dataTable thead .sorting_asc:after,
+table.dataTable thead .sorting_desc:after{
+  opacity:1; color:#fff;
+}
+
+/* --- Table Body --- */
+.table tbody td{
+  padding:14px 16px;font-size:.95rem;color:var(--ai-text);vertical-align:middle;
+}
+.table tbody tr:hover{background:#fff6f6;transition:.2s ease;}
+
+/* --- Checkbox --- */
+input[type="checkbox"]{width:18px;height:18px;accent-color:var(--ai-brand);cursor:pointer;}
+
+/* --- Filter Bar --- */
+.filter-bar{
+  background:var(--ai-bg);
+  border-radius:12px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.05);
+  padding:10px 16px;
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+}
+.search-box{
+  flex:1;min-width:220px;border-radius:8px;border:1px solid #ddd;
+  padding:6px 10px;transition:.2s;
+}
+.search-box:focus{border-color:var(--ai-brand);box-shadow:0 0 0 .2rem rgba(232,75,95,0.1);}
+
+.filter-select{
+  width:150px;border-radius:8px;border:1px solid #ccc;padding:4px 8px;font-size:.9rem;
+  appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath fill='%23E84B5F' d='M0 0l4 5 4-5z'/%3E%3C/svg%3E") no-repeat right 10px center/8px 5px;
+}
+.filter-select:focus{border-color:var(--ai-brand);box-shadow:0 0 0 .15rem rgba(232,75,95,0.15);}
+
+/* --- Custom “Show entries” --- */
+.show-entries{gap:6px;}
+.custom-select{position:relative;}
+.custom-select select{
+  padding-right:28px;appearance:none;border-radius:8px;border:1px solid #ccc;
+  background:#fff;padding:4px 28px 4px 8px;font-size:.9rem;
+}
+.custom-select .chev{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  pointer-events:none;fill:var(--ai-brand);
+}
+
+/* --- Buttons --- */
+.btn-outline-danger{border-radius:8px;border-color:var(--ai-brand);color:var(--ai-brand);transition:.2s;}
+.btn-outline-danger:hover{background:var(--ai-brand);color:#fff;}
+
+/* Brand button ("Add New User") */
+.btn-brand{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background: var(--ai-brand);
+  color:#fff !important;
+  border:1px solid var(--ai-brand);
+  border-radius:10px;
+  padding:.5rem .85rem;
+  font-weight:600;letter-spacing:.2px;
+  box-shadow:0 6px 18px rgba(232,75,95,.25);
+  transition:transform .08s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.btn-brand:hover{background:#d63a50;border-color:#d63a50;color:#fff !important;box-shadow:0 8px 22px rgba(232,75,95,.35);}
+.btn-brand:focus{outline:0;box-shadow:0 0 0 .2rem rgba(232,75,95,.25);}
+.btn-brand:active{transform:translateY(1px);box-shadow:0 4px 14px rgba(232,75,95,.25);}
+.btn-brand.btn-sm{padding:.4rem .7rem;border-radius:9px;}
+.btn-brand i{line-height:0;}
+
+/* ============================================================
+   DataTables Custom — hide default top UI + UNIFIED PAGINATION
+   ============================================================ */
+.dataTables_length,.dataTables_filter{display:none!important;} /* remove default top-right UI */
+.dataTables_wrapper .dataTables_info{display:none;}
+
+/* Spacing between table and pagination/footer */
+.dataTables_wrapper .dataTables_paginate{
+  display:flex;justify-content:center;
+  margin-top:20px;   /* gap from table body */
+  margin-bottom:10px;/* small buffer before next content */
+}
+.dataTables_wrapper .bottom{ padding:12px 0 22px; }
+
+/* ========= A) Default DataTables renderer (anchors .paginate_button) ========= */
+.dataTables_wrapper .dataTables_paginate a.paginate_button{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:36px;height:36px;margin:0 4px;padding:0 10px;
+  font-size:.9rem;color:var(--ai-muted)!important;background:#fff;
+  border:1px solid var(--ai-border);border-radius:8px;transition:all .2s ease;text-decoration:none!important;
+}
+.dataTables_wrapper .dataTables_paginate a.paginate_button:hover{
+  background:var(--ai-brand);color:#fff!important;border-color:var(--ai-brand);
+}
+.dataTables_wrapper .dataTables_paginate a.paginate_button.current{
+  background:var(--ai-brand);color:#fff!important;border-color:var(--ai-brand);
+  box-shadow:0 3px 10px rgba(232,75,95,0.25);
+}
+.dataTables_wrapper .dataTables_paginate a.paginate_button:active{transform:translateY(1px);}
+.dataTables_wrapper .dataTables_paginate a.paginate_button.disabled,
+.dataTables_wrapper .dataTables_paginate a.paginate_button.disabled:hover{
+  color:#aaa!important;background:#f3f3f3;border-color:#e5e5e5;cursor:not-allowed;box-shadow:none;
+}
+.dataTables_wrapper .dataTables_paginate a.paginate_button.previous,
+.dataTables_wrapper .dataTables_paginate a.paginate_button.next{min-width:44px;}
+
+/* ========= B) Bootstrap 5 renderer (ul.pagination > li.page-item > a.page-link) ========= */
+/* Reset the LI to avoid "double box" */
+.dataTables_wrapper .dataTables_paginate .pagination li.page-item,
+.dataTables_wrapper .dataTables_paginate .pagination li.paginate_button{
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+  margin:0 4px!important;border-radius:0!important;
+}
+
+/* Style only the anchor (single visible pill) */
+.dataTables_wrapper .dataTables_paginate .pagination .page-link{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:36px;height:36px;padding:0 12px;font-size:.9rem;
+  color:var(--ai-muted);
+  background:#fff;border:1px solid var(--ai-border);
+  border-radius:8px!important;transition:all .2s ease;box-shadow:none;
+}
+.dataTables_wrapper .dataTables_paginate .pagination .page-link:hover{
+  color:#fff;background:var(--ai-brand);border-color:var(--ai-brand);
+}
+.dataTables_wrapper .dataTables_paginate .pagination .page-link:focus{
+  box-shadow:0 0 0 .15rem rgba(232,75,95,.2);
+}
+
+.dataTables_wrapper .dataTables_paginate .pagination .page-item.active .page-link{
+  color:#fff;background:var(--ai-brand);border-color:var(--ai-brand);
+  box-shadow:0 3px 10px rgba(232,75,95,0.25);
+}
+.dataTables_wrapper .dataTables_paginate .pagination .page-item.disabled .page-link{
+  color:#aaa;background:#f3f3f3;border-color:#e5e5e5;pointer-events:none;
+}
+.dataTables_wrapper .dataTables_paginate .pagination .page-item .page-link:active{transform:translateY(1px);}
+.dataTables_wrapper .dataTables_paginate .pagination .page-item.previous .page-link,
+.dataTables_wrapper .dataTables_paginate .pagination .page-item.next .page-link{min-width:44px;}
+
+/* Ellipsis consistency */
+.dataTables_wrapper .dataTables_paginate .ellipsis,
+.dataTables_wrapper .dataTables_paginate .page-item.disabled .page-link .ellipsis{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:36px;height:36px;color:#999;border:1px solid var(--ai-border);
+  border-radius:8px;padding:0 10px;background:#fff;
+}
+
+/* --- Responsive --- */
+@media (max-width:768px){
+  .main-content{padding:1rem;}
+  .filter-bar{flex-direction:column;align-items:stretch;}
+  .filter-select,.search-box{width:100%;}
+  .table thead th,.table tbody td{font-size:.85rem;padding:10px;}
+
+  /* Compact pagination on mobile */
+  .dataTables_wrapper .dataTables_paginate a.paginate_button,
+  .dataTables_wrapper .dataTables_paginate .pagination .page-link{
+    min-width:32px;height:32px;margin:0 3px;padding:0 8px;
+  }
+
+  .dataTables_wrapper .dataTables_paginate{ margin-top:16px; margin-bottom:8px; }
+  .dataTables_wrapper .bottom{ padding:10px 0 18px; }
+  .table-responsive{ margin-bottom:20px; }
+  .main-content .table-responsive:last-of-type{ margin-bottom:28px; }
+}
+
+/* Compact, consistent thumbnails */
+.menu-img-cell { width: 90px; }                  /* desktop width for the column */
+.menu-thumb {
+  width: 64px; height: 64px;                     /* square thumb size */
+  margin: 0 auto;                                 /* center in cell */
+  border-radius: 12px;
+  border: 1px solid #eee;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;                               /* crop overflow */
+}
+.menu-thumb img {
+  max-width: 100%; max-height: 100%;
+  object-fit: cover;                              /* neat crop */
+  display: block;
+}
+
+/* Smaller on tablet/phone */
+@media (max-width: 992px){ .menu-img-cell { width: 70px; } .menu-thumb{ width:56px;height:56px; } }
+@media (max-width: 576px){ .menu-img-cell { width: 60px; } .menu-thumb{ width:52px;height:52px; } }
+
+table.dataTable thead th,
+table.dataTable thead td {
+  background-color: var(--ai-brand) !important;
+  color: #fff !important;
+}
+
+.table thead th .btn,
+.table thead th .form-check-input { background: transparent !important; }

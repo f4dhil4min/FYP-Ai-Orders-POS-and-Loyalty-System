@@ -1,8 +1,0 @@
-:root {
-  --brand-green: #2c8d6b;
-  --brand-dark: #1e6b4e;
-  --radius: 10px;
-}
-body { font-family: 'Poppins', sans-serif; background:#f8f9fa; }
-.btn-brand { background: var(--brand-green); color:#fff; border-radius:var(--radius); }
-.btn-brand:hover { background: var(--brand-dark); }

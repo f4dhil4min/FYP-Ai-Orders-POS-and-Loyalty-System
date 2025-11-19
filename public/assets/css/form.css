@@ -1,0 +1,148 @@
+/* Ai-Orders Form Styles (v1) */
+/* Uses the same palette as table.css for a consistent look */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+:root{
+  --ai-brand:#E84B5F;
+  --ai-brand-2:#FF9F6E;
+  --ai-text:#333;
+  --ai-muted:#6b7280;
+  --ai-border:#e5e7eb;
+  --ai-bg:#fff;
+  --ai-bg-soft:#f8f9fa;
+  --ai-success:#22c55e;
+  --ai-danger:#ef4444;
+}
+
+body{ font-family:'Poppins',sans-serif; background:var(--ai-bg-soft); color:var(--ai-text); }
+
+.main-content{ width:100%; padding:1.5rem 2rem; }
+
+/* Card */
+.form-card{
+  background:var(--ai-bg);
+  border:1px solid #eef0f5;
+  border-radius:16px;
+  padding:18px 18px 22px;
+  box-shadow:0 8px 24px rgba(0,0,0,.06);
+}
+
+/* Section title */
+.form-section-title{
+  font-weight:700;
+  font-size:14px;
+  color:#111827;
+  letter-spacing:.3px;
+  text-transform:uppercase;
+  margin:8px 0 10px;
+  padding-bottom:6px;
+  border-bottom:1px dashed var(--ai-border);
+}
+
+/* Labels */
+.form-label{
+  font-weight:600;
+  color:#111827;
+}
+
+/* Inputs + selects */
+.form-control,
+.form-select{
+  border:1px solid var(--ai-border);
+  border-radius:10px;
+  padding:.55rem .75rem;
+  box-shadow:none;
+  transition:border-color .15s ease, box-shadow .15s ease;
+  background:#fff;
+}
+.form-control:focus,
+.form-select:focus{
+  border-color:var(--ai-brand);
+  box-shadow:0 0 0 .2rem rgba(232,75,95,.15);
+}
+
+/* Input group (password eye) */
+.input-group .btn{
+  border-color:var(--ai-border);
+  border-left:0;
+}
+.input-group .btn:hover{ background:#fafafa; }
+
+/* Inline help + invalid */
+.form-text{ color:var(--ai-muted); font-size:.8rem; }
+.is-invalid{ border-color:var(--ai-danger) !important; }
+.invalid-feedback{ display:block; font-size:.85rem; }
+
+/* Top buttons */
+.btn-light{ border:1px solid var(--ai-border); border-radius:10px; }
+
+/* Primary form actions */
+.btn-submit{
+  display:inline-flex; align-items:center; gap:.4rem;
+  background:var(--ai-brand); color:#fff; border:1px solid var(--ai-brand);
+  border-radius:10px; padding:.55rem 1rem; font-weight:600;
+  box-shadow:0 6px 18px rgba(232,75,95,.25);
+  transition:transform .08s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.btn-submit:hover{ background:#d63a50; border-color:#d63a50; color:#fff; box-shadow:0 8px 22px rgba(232,75,95,.35); }
+.btn-submit:active{ transform:translateY(1px); }
+
+.btn-cancel{
+  background:#fff; color:#111827; border:1px solid var(--ai-border);
+  border-radius:10px; padding:.55rem 1rem; font-weight:600;
+}
+.btn-cancel:hover{ background:#fafafa; }
+
+/* Brand accents for switches/checkboxes */
+.form-check-input{ accent-color: var(--ai-brand); }
+.form-check-input:focus{ box-shadow:0 0 0 .15rem rgba(232,75,95,.15); }
+
+/* ===== Branch Selector (scales to 100+ branches) ===== */
+.branch-tools{
+  display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-bottom:.5rem;
+}
+.branch-search{ max-width:360px; }
+
+.branch-list{
+  max-height: 360px;                 /* scroll for large sets */
+  overflow: auto;
+  border: 1px solid var(--ai-border);
+  border-radius: 10px;
+  padding: .5rem;
+  background:#fff;
+}
+.branch-grid{ display:flex; flex-wrap:wrap; margin:.25rem -.35rem; }
+
+.branch-item{
+  display:flex; align-items:center; gap:.6rem;
+  border:1px solid var(--ai-border);
+  border-radius:10px;
+  padding:.45rem .6rem;
+  margin:.35rem;
+  background:#fff;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .05s ease;
+}
+.branch-item:hover{
+  border-color:#f0c2c8;
+  box-shadow:0 2px 10px rgba(232,75,95,.08);
+}
+.branch-item input[type="checkbox"]{ width:18px; height:18px; cursor:pointer; }
+
+.branch-name{ font-weight:500; }
+.branch-badge{ margin-left:auto; }
+.branch-muted{ opacity:.65; }
+.soft-hidden{ display:none !important; }
+
+/* Pills for the small action buttons */
+.branch-tools .btn{
+  border-radius:999px;
+  padding:.35rem .65rem;
+}
+
+/* Small responsive tweaks */
+@media (max-width: 768px){
+  .main-content{ padding:1rem; }
+  .form-card{ padding:14px; }
+  .branch-list{ max-height: 300px; }
+}

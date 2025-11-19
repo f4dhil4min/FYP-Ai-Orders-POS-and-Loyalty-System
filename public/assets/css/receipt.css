@@ -1,0 +1,65 @@
+/* ==== 58mm Thermal — All Black, No Gray (Raster-friendly) ==== */
+
+/* Lock to 384 dots (203dpi, 48mm printable) */
+@media screen { .rcpt { width: 384px; } }
+@media print  {
+  @page { size: 58mm auto; margin: 0; }
+  html, body { width: 384px; margin:0!important; padding:0!important; background:#fff!important; }
+  .rcpt { width: 384px!important; }
+}
+
+/* Global: force solid black text/lines, no opacity */
+html, body, .rcpt, .rcpt * {
+  color:#000!important;
+  background:#fff!important;
+  opacity:1!important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  -webkit-font-smoothing: none;         /* reduce AA shimmer */
+  text-rendering: optimizeSpeed;
+}
+
+html, body {
+  margin:0; padding:0;
+  font-family: "Courier New","Lucida Console","DejaVu Sans Mono","Liberation Mono",Consolas,Menlo,monospace;
+  font-size:14px;                        /* bigger = fewer halftone dots */
+  line-height:1.35;
+  letter-spacing:0;
+}
+
+.rcpt {
+  margin:0 auto;
+  padding:16px 16px 28px;                /* integer px = crisp */
+  box-sizing:border-box;
+}
+
+/* Layout helpers */
+.rcpt .c { text-align:center; }
+.rcpt .r { display:flex; justify-content:space-between; gap:10px; }
+
+/* Headings / labels */
+.rcpt .brand {
+  text-transform:uppercase; text-align:center;
+  font-weight:900; font-size:18px; margin-bottom:10px;
+}
+.rcpt .muted { font-size:14px; font-weight:800; }      /* no grey */
+.rcpt .lg   { font-size:22px; font-weight:900; margin:8px 0; }
+.rcpt .bold { font-weight:900; }
+
+/* Rules: solid black (no dashed) */
+.rcpt .hr { border-top:2px solid #000!important; margin:10px 0; height:0; }
+
+/* Tables */
+.rcpt table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:14px; }
+.rcpt th, .rcpt td { padding:6px 0 4px; vertical-align:top; font-weight:800; }
+.rcpt .right { text-align:right; }
+
+/* Stable columns for items (use these classes in your markup) */
+.rcpt th.qty,   .rcpt td.qty   { width:50px;  text-align:right; }
+.rcpt th.name,  .rcpt td.name  { width:210px; }
+.rcpt th.price, .rcpt td.price { width:124px; text-align:right; }
+
+/* Footer */
+.rcpt .thanks { text-align:center; margin-top:12px; font-size:14px; font-weight:800; }
+
+@media print { body { margin:0!important; } }

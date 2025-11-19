@@ -36,6 +36,8 @@ abstract class BaseController extends Controller
      * @var list<string>
      */
     protected $helpers = [];
+    
+
 
     /**
      * Be sure to declare properties for any property fetch you initialized.
@@ -54,5 +56,19 @@ abstract class BaseController extends Controller
         // Preload any models, libraries, etc, here.
 
         // E.g.: $this->session = service('session');
+        
+        // PHP timezone (Kuala Lumpur from .env)
+        $tz = config('App')->appTimezone ?: 'Asia/Kuala_Lumpur';
+        @date_default_timezone_set($tz);
+
+        // Optional: set DB session time_zone to +08:00
+        try {
+            $this->db = \Config\Database::connect();
+            if ($this->db) {
+                $this->db->simpleQuery("SET time_zone = '+08:00'");
+            }
+        } catch (\Throwable $e) {
+            // ignore if DB not ready
+        }
     }
 }

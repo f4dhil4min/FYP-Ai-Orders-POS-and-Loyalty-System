@@ -1,0 +1,84 @@
+<?php
+namespace App\Models;
+
+use CodeIgniter\Model;
+
+class WalletModel extends Model
+{
+    protected $table         = 'wallets';
+    protected $primaryKey    = 'id';
+    protected $returnType    = 'array';
+    protected $useTimestamps = false;
+
+    // DECIMAL RM, not cents
+    protected $allowedFields = ['user_id', 'balance', 'created_at', 'updated_at'];
+
+    /** Get or create a wallet row for the user. */
+    public function getOrCreateByUser(int $userId): array
+    {
+        $row = $this->where('user_id', $userId)->first();
+        if ($row) return $row;
+
+        $now = date('Y-m-d H:i:s');
+        $id  = $this->insert([
+            'user_id'    => $userId,
+            'balance'    => '0.00',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ], true);
+
+        return $this->find((int)$id);
+    }
+
+    /**
+     * Atomic debit. Returns new balance (float).
+     * Throws \RuntimeException if insufficient funds.
+     */
+    public function debit(int $userId, float $amount): float
+    {
+        $amount = round($amount, 2);
+        if ($amount <= 0) return $this->getOrCreateByUser($userId)['balance'] ?? 0.0;
+
+        $db   = \Config\Database::connect();
+        $now  = date('Y-m-d H:i:s');
+
+        // SELECT ... FOR UPDATE to prevent race conditions
+        $db->transStart();
+        $row = $db->table('wallets')->where('user_id', $userId)->get()->getFirstRow('array');
+        if (!$row) {
+            $db->table('wallets')->insert(['user_id'=>$userId,'balance'=>0.00,'created_at'=>$now,'updated_at'=>$now]);
+            $row = $db->table('wallets')->where('user_id', $userId)->get()->getFirstRow('array');
+        }
+        $bal = (float)($row['balance'] ?? 0.00);
+        if ($amount > $bal + 1e-6) {
+            $db->transRollback();
+            throw new \RuntimeException('Insufficient wallet balance.');
+        }
+        $newBal = round($bal - $amount, 2);
+        $db->table('wallets')->where('user_id', $userId)->update(['balance' => $newBal, 'updated_at' => $now]);
+        $db->transComplete();
+
+        return $newBal;
+    }
+
+    /** Atomic credit. Returns new balance (float). */
+    public function credit(int $userId, float $amount): float
+    {
+        $amount = round($amount, 2);
+        if ($amount <= 0) return $this->getOrCreateByUser($userId)['balance'] ?? 0.0;
+
+        $db  = \Config\Database::connect();
+        $now = date('Y-m-d H:i:s');
+
+        $db->transStart();
+        $row = $db->table('wallets')->where('user_id', $userId)->get()->getFirstRow('array');
+        if (!$row) {
+            $db->table('wallets')->insert(['user_id'=>$userId,'balance'=>0.00,'created_at'=>$now,'updated_at'=>$now]);
+        }
+        $db->query("UPDATE wallets SET balance = ROUND(balance + ?, 2), updated_at=? WHERE user_id = ?", [$amount, $now, $userId]);
+        $new = $db->table('wallets')->where('user_id', $userId)->get()->getFirstRow('array');
+        $db->transComplete();
+
+        return (float)($new['balance'] ?? 0.0);
+    }
+}

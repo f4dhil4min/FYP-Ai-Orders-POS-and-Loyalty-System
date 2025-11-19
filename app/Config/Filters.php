@@ -3,7 +3,6 @@
 namespace Config;
 
 use CodeIgniter\Config\Filters as BaseFilters;
-use CodeIgniter\Filters\Cors;
 use CodeIgniter\Filters\CSRF;
 use CodeIgniter\Filters\DebugToolbar;
 use CodeIgniter\Filters\ForceHTTPS;
@@ -12,17 +11,13 @@ use CodeIgniter\Filters\InvalidChars;
 use CodeIgniter\Filters\PageCache;
 use CodeIgniter\Filters\PerformanceMetrics;
 use CodeIgniter\Filters\SecureHeaders;
+use CodeIgniter\Filters\Cors;
 
 class Filters extends BaseFilters
 {
     /**
-     * Configures aliases for Filter classes to
+     * Aliases for Filter classes to
      * make reading things nicer and simpler.
-     *
-     * @var array<string, class-string|list<class-string>>
-     *
-     * [filter_name => classname]
-     * or [filter_name => [classname1, classname2, ...]]
      */
     public array $aliases = [
         'csrf'          => CSRF::class,
@@ -30,81 +25,86 @@ class Filters extends BaseFilters
         'honeypot'      => Honeypot::class,
         'invalidchars'  => InvalidChars::class,
         'secureheaders' => SecureHeaders::class,
-        'cors'          => Cors::class,
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
+        'cors'          => Cors::class,
+
+        // custom filters
+        'auth'          => \App\Filters\WebAuthFilter::class,
+        'role'          => \App\Filters\RoleFilter::class,
+        'jwt'           => \App\Filters\JwtAuth::class,
     ];
 
     /**
-     * List of special required filters.
+     * Filters that are always applied before/after
+     * every request. (Available in CI 4.4+)
      *
-     * The filters listed here are special. They are applied before and after
-     * other kinds of filters, and always applied even if a route does not exist.
-     *
-     * Filters set by default provide framework functionality. If removed,
-     * those functions will no longer work.
-     *
-     * @see https://codeigniter.com/user_guide/incoming/filters.html#provided-filters
-     *
-     * @var array{before: list<string>, after: list<string>}
+     * If your CI version doesn't support $required,
+     * move these into $globals['before'/'after'] instead.
      */
     public array $required = [
         'before' => [
-            'forcehttps', // Force Global Secure Requests
-            'pagecache',  // Web Page Caching
+            // Enable in production only; comment out for local HTTP.
+            'forcehttps',
+            // If you truly want caching globally, you can also add 'pagecache' here.
         ],
         'after' => [
-            'pagecache',   // Web Page Caching
-            'performance', // Performance Metrics
-            'toolbar',     // Debug Toolbar
+            // Global perf metrics & toolbar (toolbar auto-skips prod).
+            'performance',
+            'toolbar',
+            // 'pagecache', // usually not "required"; enable deliberately per-route.
         ],
     ];
 
     /**
-     * List of filter aliases that are always
-     * applied before and after every request.
-     *
-     * @var array{
-     *     before: array<string, array{except: list<string>|string}>|list<string>,
-     *     after: array<string, array{except: list<string>|string}>|list<string>
-     * }
+     * Works on all controllers, except those
+     * overridden with any route-specific options.
      */
     public array $globals = [
         'before' => [
-            // 'honeypot',
-            // 'csrf',
-            // 'invalidchars',
+            // CSRF globally, but exclude API and payment callbacks
+            'csrf' => [
+                'except' => [
+                    'api/*',
+                    'payment/toyyibpay/callback', // ToyyibPay posts here
+                ],
+            ],
+            // If you prefer global page cache, uncomment:
+            // 'pagecache',
         ],
         'after' => [
-            // 'honeypot',
+            // Add headers or security here if you wish:
             // 'secureheaders',
         ],
     ];
 
     /**
-     * List of filter aliases that works on a
-     * particular HTTP method (GET, POST, etc.).
-     *
-     * Example:
-     * 'POST' => ['foo', 'bar']
-     *
-     * If you use this, you should disable auto-routing because auto-routing
-     * permits any HTTP method to access a controller. Accessing the controller
-     * with a method you don't expect could bypass the filter.
-     *
-     * @var array<string, list<string>>
+     * Filters that are applied to specific HTTP methods.
+     * (Leave empty to rely on $globals.)
      */
-    public array $methods = [];
+    public array $methods = [
+        // e.g. 'post' => ['csrf'],
+    ];
 
     /**
-     * List of filter aliases that should run on any
-     * before or after URI patterns.
-     *
-     * Example:
-     * 'isLoggedIn' => ['before' => ['account/*', 'profiles/*']]
-     *
-     * @var array<string, array<string, list<string>>>
+     * List filter aliases and any before/after URI patterns.
      */
-    public array $filters = [];
+    public array $filters = [
+        // Apply CORS to API only so that preflight OPTIONS succeeds.
+        'cors' => [
+            'before' => ['api/*'],
+            'after'  => ['api/*'],
+        ],
+
+        // Example: protect customer app with session auth
+        // 'auth' => [
+        //     'before' => ['app/*'],
+        // ],
+
+        // Example: protect admin with role
+        // 'role' => [
+        //     'before' => ['admin/*'],
+        // ],
+    ];
 }
